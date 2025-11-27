@@ -1,0 +1,126 @@
+﻿@model IEnumerable<TipCalculator.Web.Data.Entities.Tip>
+@{
+    ViewData["Title"] = "Historial de cálculos";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+
+        <!-- Card principal -->
+        <div style="background: white; border-radius: 20px; padding: 40px; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15); border: 2px solid #d1fae5;">
+
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 35px;">
+                <div style="font-size: 4rem; margin-bottom: 15px;">📊</div>
+                <h3 style="color: #059669; font-weight: 700; margin-bottom: 10px;">Historial de Cálculos</h3>
+                <p style="color: #6b7280; font-size: 1.05rem;">Revisa tus últimas propinas calculadas</p>
+            </div>
+
+            <!-- Contenido -->
+            @if (!Model.Any())
+            {
+                <!-- Estado vacío -->
+                <div style="text-align: center; padding: 60px 20px;">
+                    <div style="font-size: 5rem; margin-bottom: 20px; opacity: 0.5;">📭</div>
+                    <h5 style="color: #6b7280; font-weight: 600; margin-bottom: 15px;">No hay registros todavía</h5>
+                    <p style="color: #9ca3af; margin-bottom: 30px;">Comienza calculando tu primera propina</p>
+                    <a asp-action="Index" class="btn btn-lg" style="background-color: #10b981; color: white; border: none; border-radius: 12px; padding: 15px 35px; font-weight: 700; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); transition: all 0.3s ease;">
+                        🧮 Ir a Calculadora
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Tabla de historial -->
+                <div class="table-responsive">
+                    <table class="table" style="margin-bottom: 0;">
+                        <thead style="background-color: #10b981; color: white;">
+                            <tr>
+                                <th style="padding: 15px; border: none; font-weight: 600; border-radius: 8px 0 0 8px;">💵 Monto</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">📊 Porcentaje</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">💰 Propina</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">💳 Total</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">👥 Por Persona</th>
+                                <th style="padding: 15px; border: none; font-weight: 600; border-radius: 0 8px 8px 0;">🔄 Redondeado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tip in Model)
+                            {
+                                <tr style="border-bottom: 1px solid #e5e7eb; transition: background-color 0.3s ease;">
+                                    <td style="padding: 15px; vertical-align: middle; font-weight: 600; color: #374151;">
+                                        @tip.BillAmount.ToString("C0", new System.Globalization.CultureInfo("es-CO"))
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle;">
+                                        <span style="background-color: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;">
+                                            @tip.TipPercentage%
+                                        </span>
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; font-weight: 600; color: #059669;">
+                                        @tip.TipAmount.ToString("C0", new System.Globalization.CultureInfo("es-CO"))
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; font-weight: 700; color: #059669; font-size: 1.05rem;">
+                                        @tip.TotalWithTip.ToString("C0", new System.Globalization.CultureInfo("es-CO"))
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; font-weight: 600; color: #6b7280;">
+                                        @tip.PerPersonAmount.ToString("C0", new System.Globalization.CultureInfo("es-CO"))
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; text-align: center;">
+                                        @if (tip.RoundTotal)
+                                        {
+                                            <span style="background-color: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;">
+                                                ✅ Sí
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span style="background-color: #f3f4f6; color: #6b7280; padding: 5px 12px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;">
+                                                ❌ No
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div style="background-color: #ecfdf5; padding: 20px; border-radius: 12px; margin-top: 30px; border: 2px solid #d1fae5;">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div style="color: #6b7280; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px;">Total de Cálculos</div>
+                            <div style="color: #059669; font-size: 1.8rem; font-weight: 800;">@Model.Count()</div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div style="color: #6b7280; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px;">Propina Promedio</div>
+                            <div style="color: #059669; font-size: 1.8rem; font-weight: 800;">@((Model.Any() ? Model.Average(t => t.TipPercentage) : 0).ToString("F0"))%</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="color: #6b7280; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px;">Total Acumulado</div>
+                            <div style="color: #059669; font-size: 1.8rem; font-weight: 800;">@Model.Sum(t => t.TotalWithTip).ToString("C0", new System.Globalization.CultureInfo("es-CO"))</div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Botón volver -->
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="btn btn-lg" style="background-color: #10b981; color: white; border: none; border-radius: 12px; padding: 15px 35px; font-weight: 700; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); transition: all 0.3s ease;">
+                    ⬅️ Volver a Calcular
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f9fafb;
+    }
+</style>

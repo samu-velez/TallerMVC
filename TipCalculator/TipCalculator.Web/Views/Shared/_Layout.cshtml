@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Calculadora de Propinas</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TipCalculator.Web.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            background-color: #f0fdf4;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Navbar estilo flat */
+        .navbar-custom {
+            background-color: #10b981 !important;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 1.6rem;
+            transition: opacity 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                opacity: 0.9;
+            }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 8px;
+            margin: 0 0.2rem;
+            transition: background-color 0.3s ease;
+        }
+
+            .nav-link:hover {
+                background-color: rgba(255, 255, 255, 0.15);
+                color: white !important;
+            }
+
+        /* Main container */
+        main {
+            opacity: 1;
+        }
+
+        /* Footer flat */
+        footer {
+            background-color: #059669 !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            border-top: none !important;
+            box-shadow: 0 -2px 8px rgba(5, 150, 105, 0.2);
+            margin-top: auto;
+        }
+
+            footer p {
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 0.95rem;
+                font-weight: 500;
+                margin: 0;
+            }
+
+            footer a {
+                color: white;
+                font-weight: 600;
+                transition: opacity 0.3s ease;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    opacity: 0.8;
+                }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Tip" asp-action="Index">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px; vertical-align: middle;">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="white" />
+                        <path d="M12.31 11.14C13.42 10.93 14.25 9.92 14.25 8.75C14.25 7.37 13.13 6.25 11.75 6.25H10C9.59 6.25 9.25 6.59 9.25 7V16.75C9.25 17.16 9.59 17.5 10 17.5C10.41 17.5 10.75 17.16 10.75 16.75V12.75H11.75L13.43 16.47C13.55 16.72 13.8 16.87 14.07 16.87C14.18 16.87 14.29 16.85 14.39 16.79C14.75 16.6 14.89 16.14 14.7 15.78L12.31 11.14ZM11.75 11.25H10.75V7.75H11.75C12.3 7.75 12.75 8.2 12.75 8.75C12.75 9.3 12.3 9.75 11.75 9.75V11.25Z" fill="white" />
+                    </svg>
+                    💰 Calculadora de Propinas
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Tip" asp-action="Index">
+                                🧮 Calculadora
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Tip" asp-action="History">
+                                📊 Historial
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container my-5 flex-grow-1">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4">
+        <div class="container">
+            <p>
+                © @DateTime.Now.Year <strong>Calculadora de Propinas</strong> · Calcula propinas fácilmente
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

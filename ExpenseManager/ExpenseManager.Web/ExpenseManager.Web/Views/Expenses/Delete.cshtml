@@ -1,0 +1,273 @@
+﻿@model ExpenseManager.Web.Data.Entities.Expense
+@{
+    ViewData["Title"] = "Eliminar Gasto";
+}
+
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .delete-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .warning-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    .delete-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .delete-subtitle {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .expense-details-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 2px solid #fee2e2;
+        margin-bottom: 2rem;
+    }
+
+    .detail-row {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background-color 0.2s ease;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row:hover {
+            background-color: #fef9f9;
+        }
+
+    .detail-icon {
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        width: 40px;
+        text-align: center;
+    }
+
+    .detail-content {
+        flex: 1;
+    }
+
+    .detail-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+        font-size: 1.125rem;
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    .amount-value {
+        color: #dc2626;
+        font-size: 1.5rem;
+    }
+
+    .category-badge {
+        background: linear-gradient(135deg, #ec4899, #be185d);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 1rem;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .warning-message {
+        background: #fef3c7;
+        border: 2px solid #fbbf24;
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .warning-message-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .warning-message-text {
+        color: #92400e;
+        line-height: 1.6;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        border: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-delete-confirm {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+    }
+
+        .btn-delete-confirm:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+        }
+
+    .btn-cancel-delete {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+        .btn-cancel-delete:hover {
+            background: #e2e8f0;
+            color: #334155;
+            transform: translateY(-2px);
+        }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 0.5rem;
+    }
+
+    .detail-icon {
+        margin-bottom: 0.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-action {
+        width: 100%;
+    }
+
+    .delete-title {
+        font-size: 1.5rem;
+    }
+
+    .warning-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+</style>
+
+<div class="delete-container">
+    <div class="delete-header">
+        <div class="warning-icon">
+            🗑️
+        </div>
+        <h1 class="delete-title">Eliminar Gasto</h1>
+        <p class="delete-subtitle">Esta acción no se puede deshacer</p>
+    </div>
+
+    <div class="warning-message">
+        <span class="warning-message-icon">⚠️</span>
+        <div class="warning-message-text">
+            <strong>¿Estás seguro?</strong><br>
+            Estás a punto de eliminar este gasto permanentemente. Esta operación no se puede revertir.
+        </div>
+    </div>
+
+    <div class="expense-details-card">
+        <div class="detail-row">
+            <div class="detail-icon">💵</div>
+            <div class="detail-content">
+                <div class="detail-label">Monto</div>
+                <div class="detail-value amount-value">$@Model.Amount.ToString("N2")</div>
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <div class="detail-icon">📅</div>
+            <div class="detail-content">
+                <div class="detail-label">Fecha</div>
+                <div class="detail-value">@Model.Date.ToString("dd/MM/yyyy")</div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="detail-row">
+                <div class="detail-icon">📝</div>
+                <div class="detail-content">
+                    <div class="detail-label">Descripción</div>
+                    <div class="detail-value">@Model.Description</div>
+                </div>
+            </div>
+        }
+
+        <div class="detail-row">
+            <div class="detail-icon">🏷️</div>
+            <div class="detail-content">
+                <div class="detail-label">Categoría</div>
+                <div class="detail-value">
+                    <span class="category-badge">@Model.Category?.Name</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-actions">
+            <a asp-action="Index" class="btn-action btn-cancel-delete">
+                <span>←</span>
+                Cancelar
+            </a>
+            <button type="submit" class="btn-action btn-delete-confirm">
+                <span>🗑️</span>
+                Confirmar Eliminación
+            </button>
+        </div>
+    </form>
+</div>

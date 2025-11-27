@@ -1,0 +1,119 @@
+﻿@model IEnumerable<TaskList.Web.Data.Entities.Task>
+@{
+    ViewData["Title"] = "Lista de Tareas";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 30px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 style="color: #667eea; font-weight: 700; margin: 0; font-size: 2rem;">📋 @ViewData["Title"]</h1>
+                    <p style="color: #6c757d; margin: 5px 0 0 0; font-size: 1rem;">Organiza y gestiona tus tareas pendientes</p>
+                </div>
+                <a asp-action="Create" class="btn btn-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 15px; padding: 12px 30px; font-weight: 600; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); transition: all 0.3s ease;">
+                    ➕ Nueva Tarea
+                </a>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover" style="margin-bottom: 0;">
+                        <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <tr>
+                                <th style="padding: 15px; border: none; font-weight: 600;">Título</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">Descripción</th>
+                                <th style="padding: 15px; border: none; font-weight: 600; text-align: center;">Estado</th>
+                                <th style="padding: 15px; border: none; font-weight: 600;">Fecha de Creación</th>
+                                <th style="padding: 15px; border: none; font-weight: 600; text-align: center;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr style="transition: all 0.3s ease;">
+                                    <td style="padding: 15px; vertical-align: middle;">
+                                        <strong style="color: #212529;">@item.Title</strong>
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; color: #6c757d;">
+                                        @(string.IsNullOrEmpty(item.Description) ? "Sin descripción" : (item.Description.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description))
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; text-align: center;">
+                                        @if (item.IsCompleted)
+                                        {
+                                            <span style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block;">
+                                                ✅ Completada
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); color: white; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block;">
+                                                ⏳ Pendiente
+                                            </span>
+                                        }
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; color: #6c757d; font-size: 0.9rem;">
+                                        📅 @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                    <td style="padding: 15px; vertical-align: middle; text-align: center;">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px 0 0 8px; padding: 6px 12px; font-weight: 500; transition: all 0.3s ease;" title="Editar">
+                                                ✏️
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; border: none; padding: 6px 12px; font-weight: 500; transition: all 0.3s ease;" title="Ver detalles">
+                                                👁️
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; border: none; border-radius: 0 8px 8px 0; padding: 6px 12px; font-weight: 500; transition: all 0.3s ease;" title="Eliminar">
+                                                🗑️
+                                            </a>
+                                        </div>
+                                        @if (!item.IsCompleted)
+                                        {
+                                            <form asp-action="Complete" asp-route-id="@item.Id" method="post" class="d-inline ms-2">
+                                                <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 500; transition: all 0.3s ease;">
+                                                    ✅ Completar
+                                                </button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">📭</div>
+                    <h3 style="color: #6c757d; font-weight: 600;">No hay tareas todavía</h3>
+                    <p style="color: #adb5bd; margin-bottom: 25px;">¡Comienza creando tu primera tarea!</p>
+                    <a asp-action="Create" class="btn btn-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 15px; padding: 12px 35px; font-weight: 600; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);">
+                        ➕ Crear Primera Tarea
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: scale(1.01);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+    }
+
+    .btn-group .btn:hover {
+        transform: translateY(-2px) scale(1.1);
+        z-index: 1;
+    }
+</style>

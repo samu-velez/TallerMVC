@@ -1,0 +1,121 @@
+﻿@model TaskList.Web.Data.Entities.Task
+@{
+    ViewData["Title"] = "Eliminar Tarea";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div style="background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.2);">
+
+            <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); padding: 35px; text-align: center;">
+                <div style="font-size: 3.5rem; margin-bottom: 15px;">⚠️</div>
+                <h1 style="color: white; font-weight: 700; margin: 0; font-size: 1.8rem;">Eliminar Tarea</h1>
+                <p style="color: rgba(255,255,255,0.9); margin: 8px 0 0 0; font-size: 1rem;">Esta acción no se puede deshacer</p>
+            </div>
+
+            <div style="padding: 30px 40px 20px 40px;">
+                <div style="background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%); padding: 20px; border-radius: 15px; border-left: 5px solid #e74c3c; margin-bottom: 30px;">
+                    <div style="display: flex; align-items: center;">
+                        <div style="font-size: 2rem; margin-right: 15px;">🗑️</div>
+                        <div>
+                            <div style="color: #c0392b; font-weight: 700; font-size: 1.2rem; margin-bottom: 5px;">
+                                ¿Estás seguro de eliminar esta tarea?
+                            </div>
+                            <div style="color: #e74c3c; font-size: 0.95rem;">
+                                Esta acción es permanente y no podrá ser revertida
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 0 40px 30px 40px;">
+
+                <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 20px; border-radius: 15px; margin-bottom: 20px; border-left: 5px solid #e74c3c;">
+                    <div style="color: #6c757d; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
+                        📝 Título
+                    </div>
+                    <div style="color: #212529; font-size: 1.3rem; font-weight: 700;">
+                        @Model.Title
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #e9ecef;">
+                    <div style="color: #6c757d; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                        📄 Descripción
+                    </div>
+                    <div style="color: #495057; font-size: 1rem; line-height: 1.5;">
+                        @if (string.IsNullOrEmpty(Model.Description))
+                        {
+                            <span style="color: #adb5bd; font-style: italic;">Sin descripción</span>
+                        }
+                        else
+                        {
+                            @Model.Description
+                        }
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #e9ecef;">
+                            <div style="color: #6c757d; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
+                                Estado
+                            </div>
+                            @if (Model.IsCompleted)
+                            {
+                                <div style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white; padding: 8px 15px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; text-align: center;">
+                                    ✅ Completada
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); color: white; padding: 8px 15px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; text-align: center;">
+                                    ⏳ Pendiente
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #e9ecef;">
+                            <div style="color: #6c757d; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">
+                                Fecha de Creación
+                            </div>
+                            <div style="color: #495057; font-size: 0.95rem; font-weight: 600; background-color: #f8f9fa; padding: 8px; border-radius: 8px; text-align: center;">
+                                📅 @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; border: none; border-radius: 15px; padding: 18px 30px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4); transition: all 0.3s ease; letter-spacing: 0.5px;">
+                            🗑️ Confirmar Eliminación
+                        </button>
+                        <a asp-action="Index" class="btn btn-lg" style="background: white; color: #6c757d; border: 2px solid #e9ecef; border-radius: 15px; padding: 18px 30px; font-weight: 600; font-size: 1.05rem; transition: all 0.3s ease;">
+                            ↩️ Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.3) !important;
+    }
+
+    .btn:active {
+        transform: translateY(-2px);
+    }
+
+    .row {
+        animation: fadeIn 0.6s ease;
+    }
+</style>

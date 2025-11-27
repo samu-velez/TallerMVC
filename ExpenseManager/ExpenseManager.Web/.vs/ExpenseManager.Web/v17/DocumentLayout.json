@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\TallerMVC\\ExpenseManager\\ExpenseManager.Web\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1BE5DE02-0945-4A18-A58B-5B0B8ADCFB2E}|ExpenseManager.Web\\ExpenseManager.Web.csproj|c:\\users\\usuario\\onedrive\\desktop\\tallermvc\\expensemanager\\expensemanager.web\\expensemanager.web\\views\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1BE5DE02-0945-4A18-A58B-5B0B8ADCFB2E}|ExpenseManager.Web\\ExpenseManager.Web.csproj|solutionrelative:expensemanager.web\\views\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1BE5DE02-0945-4A18-A58B-5B0B8ADCFB2E}|ExpenseManager.Web\\ExpenseManager.Web.csproj|c:\\users\\usuario\\onedrive\\desktop\\tallermvc\\expensemanager\\expensemanager.web\\expensemanager.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1BE5DE02-0945-4A18-A58B-5B0B8ADCFB2E}|ExpenseManager.Web\\ExpenseManager.Web.csproj|solutionrelative:expensemanager.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\TallerMVC\\ExpenseManager\\ExpenseManager.Web\\ExpenseManager.Web\\Views\\Categories\\Index.cshtml",
+              "RelativeDocumentMoniker": "ExpenseManager.Web\\Views\\Categories\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\TallerMVC\\ExpenseManager\\ExpenseManager.Web\\ExpenseManager.Web\\Views\\Categories\\Index.cshtml",
+              "RelativeToolTip": "ExpenseManager.Web\\Views\\Categories\\Index.cshtml",
+              "ViewState": "AgIAAA4BAAAAAAAAAAAQwBcBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T17:56:49.84Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\TallerMVC\\ExpenseManager\\ExpenseManager.Web\\ExpenseManager.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ExpenseManager.Web\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\TallerMVC\\ExpenseManager\\ExpenseManager.Web\\ExpenseManager.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ExpenseManager.Web\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAIoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T17:40:58.112Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

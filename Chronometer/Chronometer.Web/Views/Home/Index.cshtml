@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "Cronómetro Online";
+}
+
+<div class="container-fluid d-flex align-items-center justify-content-center" style="min-height: 85vh; padding: 40px 20px;">
+    <div style="max-width: 700px; width: 100%;">
+
+        <div style="background: linear-gradient(145deg, #0f3460 0%, #16213e 100%); padding: 50px 40px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+
+            <div style="background: #0a0e27; padding: 40px 30px; border-radius: 20px; margin-bottom: 40px; box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.5), 0 4px 15px rgba(0, 212, 255, 0.1); border: 2px solid rgba(0, 212, 255, 0.2);">
+                <div style="font-family: 'Courier New', monospace; font-size: 4rem; font-weight: 700; color: #00d4ff; text-align: center; letter-spacing: 8px; text-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.3);">
+                    <span id="hours">00</span><span style="color: #00ffcc;">:</span><span id="minutes">00</span><span style="color: #00ffcc;">:</span><span id="seconds">00</span><span style="color: #4a5568; font-size: 2.5rem;">,</span><span id="milliseconds" style="font-size: 2.5rem; color: #8892b0;">00</span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 mb-4 flex-wrap justify-content-center">
+                <button id="startBtn" class="chrono-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); flex: 1; min-width: 140px;">
+                    <span style="font-size: 1.3rem; margin-right: 8px;">▶️</span> Iniciar
+                </button>
+                <button id="pauseBtn" class="chrono-btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); flex: 1; min-width: 140px;" disabled>
+                    <span style="font-size: 1.3rem; margin-right: 8px;">⏸️</span> Pausar
+                </button>
+                <button id="resetBtn" class="chrono-btn" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); flex: 1; min-width: 140px;" disabled>
+                    <span style="font-size: 1.3rem; margin-right: 8px;">🔄</span> Reiniciar
+                </button>
+            </div>
+
+            <div class="text-center mb-4">
+                <button id="lapBtn" class="chrono-btn" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 12px 35px;" disabled>
+                    <span style="font-size: 1.2rem; margin-right: 8px;">🏁</span> Registrar Vuelta
+                </button>
+            </div>
+
+            <div style="background: rgba(10, 14, 39, 0.5); padding: 25px; border-radius: 20px; min-height: 150px; max-height: 350px; overflow-y: auto; border: 1px solid rgba(0, 212, 255, 0.1);">
+                <h5 style="color: #8892b0; font-weight: 600; margin-bottom: 20px; text-align: center; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">
+                    📊 Vueltas Registradas
+                </h5>
+                <ul id="laps" class="list-unstyled" style="margin: 0; padding: 0;"></ul>
+                <div id="emptyLaps" style="text-align: center; color: #4a5568; padding: 30px 0; font-style: italic;">
+                    No hay vueltas registradas todavía
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .chrono-btn {
+        color: white;
+        border: none;
+        border-radius: 15px;
+        padding: 18px 30px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        letter-spacing: 1px;
+    }
+
+        .chrono-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .chrono-btn:active:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .chrono-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+    #laps::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #laps::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+
+    #laps::-webkit-scrollbar-thumb {
+        background: rgba(0, 212, 255, 0.3);
+        border-radius: 10px;
+    }
+
+        #laps::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 212, 255, 0.5);
+        }
+
+    .lap-item {
+        background: rgba(0, 212, 255, 0.05);
+        padding: 15px 20px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        border-left: 4px solid #00d4ff;
+        color: #e0e0e0;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+        animation: slideIn 0.3s ease;
+    }
+
+        .lap-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(5px);
+        }
+</style>
+
+@section Scripts {
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+        let isRunning = false;
+
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        const millisecondsEl = document.getElementById("milliseconds");
+        const lapsEl = document.getElementById("laps");
+        const emptyLapsEl = document.getElementById("emptyLaps");
+        const startBtn = document.getElementById("startBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const lapBtn = document.getElementById("lapBtn");
+
+        function formatTime(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const milliseconds = Math.floor((ms % 1000) / 10);
+
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+            millisecondsEl.textContent = milliseconds.toString().padStart(2, '0');
+        }
+
+        function updateTime() {
+            const now = Date.now();
+            elapsedTime = now - startTime;
+            formatTime(elapsedTime);
+        }
+
+        startBtn.addEventListener("click", () => {
+            if (!isRunning) {
+                startTime = Date.now() - elapsedTime;
+                timerInterval = setInterval(updateTime, 10);
+                isRunning = true;
+                startBtn.innerHTML = '<span style="font-size: 1.3rem; margin-right: 8px;">▶️</span> Continuar';
+                pauseBtn.disabled = false;
+                resetBtn.disabled = false;
+                lapBtn.disabled = false;
+            }
+        });
+
+        pauseBtn.addEventListener("click", () => {
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                startBtn.disabled = false;
+            }
+        });
+
+        resetBtn.addEventListener("click", () => {
+            clearInterval(timerInterval);
+            elapsedTime = 0;
+            isRunning = false;
+            formatTime(0);
+            lapsEl.innerHTML = "";
+            emptyLapsEl.style.display = "block";
+            startBtn.innerHTML = '<span style="font-size: 1.3rem; margin-right: 8px;">▶️</span> Iniciar';
+            pauseBtn.disabled = true;
+            resetBtn.disabled = true;
+            lapBtn.disabled = true;
+        });
+
+        lapBtn.addEventListener("click", () => {
+            emptyLapsEl.style.display = "none";
+            const li = document.createElement("li");
+            li.className = "lap-item";
+            const lapNumber = lapsEl.children.length + 1;
+            li.innerHTML = `
+                <span style="color: #00d4ff; font-weight: 700;">Vuelta ${lapNumber}</span>
+                <span style="font-family: 'Courier New', monospace; color: #e0e0e0;">${hoursEl.textContent}:${minutesEl.textContent}:${secondsEl.textContent},${millisecondsEl.textContent}</span>
+            `;
+            lapsEl.appendChild(li);
+        });
+    </script>
+}

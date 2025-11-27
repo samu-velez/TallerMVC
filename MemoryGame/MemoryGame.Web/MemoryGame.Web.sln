@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MemoryGame.Web", "MemoryGame.Web\MemoryGame.Web.csproj", "{07BF89A9-1ECA-450A-B1B6-BDC7D7E22B86}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{07BF89A9-1ECA-450A-B1B6-BDC7D7E22B86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07BF89A9-1ECA-450A-B1B6-BDC7D7E22B86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07BF89A9-1ECA-450A-B1B6-BDC7D7E22B86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07BF89A9-1ECA-450A-B1B6-BDC7D7E22B86}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8624B92E-1F55-456F-934D-CB013D60C10B}
+	EndGlobalSection
+EndGlobal
